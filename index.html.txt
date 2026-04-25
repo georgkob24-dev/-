@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Друг Бот</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #87CEEB; font-family: sans-serif; }
+        #game-container { position: relative; width: 100vw; height: 100vh; }
+        #friend { 
+            position: absolute; bottom: 20%; left: 50%; 
+            transform: translateX(-50%); width: 200px; 
+            transition: all 0.5s ease;
+        }
+        #thought-bubble {
+            position: absolute; bottom: 55%; left: 60%;
+            background: white; border-radius: 20px;
+            padding: 10px 15px; display: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .controls { position: fixed; bottom: 20px; width: 100%; text-align: center; }
+        button { padding: 10px 20px; font-size: 16px; border-radius: 10px; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <div id="thought-bubble">Хмм...</div>
+        <img id="friend" src="friend.png" alt="Друг">
+        
+        <div class="controls">
+            <button onclick="changeScene('home')">Дома</button>
+            <button onclick="changeScene('walk')">Гулять</button>
+        </div>
+    </div>
+
+    <script>
+        const friend = document.getElementById('friend');
+        const bubble = document.getElementById('thought-bubble');
+        const phrases = ["Опять дедлайн...", "Пойти что ли поесть?", "Кайфовая погода", "Где мои наушники?"];
+
+        function changeScene(type) {
+            if(type === 'home') {
+                document.body.style.background = "#2c3e50"; // Цвет комнаты
+                friend.style.bottom = "10%"; // Сажаем его "ниже"
+                showThought("Опять за комп...");
+            } else {
+                document.body.style.background = "#87CEEB"; // Цвет улицы
+                friend.style.bottom = "20%";
+                showThought("О, свежий воздух!");
+            }
+        }
+
+        function showThought(text) {
+            bubble.innerText = text || phrases[Math.floor(Math.random() * phrases.length)];
+            bubble.style.display = 'block';
+            setTimeout(() => bubble.style.display = 'none', 3000);
+        }
+
+        // Рандомные мысли раз в 10 секунд
+        setInterval(() => showThought(), 10000);
+    </script>
+</body>
+</html>
